@@ -7,6 +7,7 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import parser.AlphaCompilerParserMANUAL;
 import parser.Printer;
 import parser.ast.ProgramAST;
+import checker.TypeChecker; // <-- Add this line
 
 import java.io.IOException;
 
@@ -37,19 +38,22 @@ public class Main {
             lexer = new AlphaCompilerLexer(archivo);
             // 3. Crea el stream de tokens a partir del lexer.
             CommonTokenStream tokens = new CommonTokenStream(lexer);
-            // 4. Crea tu parser manual
+            // 4. Crea el parser de ANTLR
             AlphaCompilerParser parser = new AlphaCompilerParser(tokens);
+
             // 5. Genera el ParseTree (árbol de parseo) de ANTLR.
             ParseTree elArbol = parser.program();
-            // aqui abajo agregar lo del typechecker del main
-            System.out.println("\n--- Salida de ANTLR ---");
-            FirstVisitor fv = new FirstVisitor();
-            fv.visit(elArbol);
-            SecondVisitor sv = new SecondVisitor();
-            sv.visit(elArbol);
+
+            // 6. *** NUEVO: Ejecuta el TypeChecker ***
+            System.out.println("\n--- Running Type Checker ---");
+            TypeChecker typeChecker = new TypeChecker();
+            typeChecker.visit(elArbol);
+
+            // 7. Imprime los errores encontrados por el TypeChecker
+            System.out.println(typeChecker.toString());
+
 
             System.out.println("-------------------------------------------------------------\nFin de la compilación!");
-
         } catch (IOException e) {
             System.err.println("Error al leer el archivo: " + e.getMessage());
         } catch (RuntimeException e) {
