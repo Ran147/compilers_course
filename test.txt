@@ -1,0 +1,21 @@
+let
+  var x: int;
+
+  // Method declarations MUST include their body
+  void myProc(p1: int, p2: bool)
+    x := p1; // A simple body for the procedure
+
+  int myFunc(p3: int)
+    x := p3 + 1 // A simple body for the function
+in
+begin
+  myProc(5, true);      // OK
+
+  myProc(5);            // ERROR: Wrong number of arguments
+  myProc(false, 10);    // ERROR: Wrong argument types
+
+  x := myFunc(100);     // OK
+  x := myFunc(true);    // ERROR: Wrong argument type
+
+  myProc(z, 5)         // ERROR: z is not declared
+end
